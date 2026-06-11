@@ -1,0 +1,49 @@
+/* ELEMENTS */
+
+.searchbar {
+    gap: 1rem;
+    width: 100%;
+    max-width: 45rem;
+    align-items: stretch;
+}
+
+.searchbar__field {
+    gap: 0.5rem;
+    cursor: text;
+    padding: 1rem;
+    flex: 1 1 100%;
+    border-radius: 0.8rem;
+    justify-content: space-between;
+    background-color: var(--white);
+}
+
+.field__input {
+    border: none;
+    min-width: 0;
+    outline: none;
+    flex: 1 1 100%;
+    line-height: 100%;
+}
+
+.field__icon {
+    width: 2rem;
+    cursor: pointer;
+    transform: rotateY(180deg);
+}
+
+.searchbar__button {
+    border: none;
+    flex-grow: 0;
+    outline: none;
+    flex-shrink: 0;
+    padding: 0 2rem;
+    font-weight: 500;
+    color: var(--white);
+    border-radius: 0.8rem;
+    background-color: rgba(0, 0, 0, 0.5);
+    transition: background-color 200ms ease;
+}
+
+.searchbar__button:hover {
+    background-color: rgba(0, 0, 0, 1);
+}

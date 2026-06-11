@@ -1,0 +1,26 @@
+/* ELEMENTS */
+
+.app {
+    gap: 2rem;
+    padding: 5%;
+    text-align: center;
+    flex-direction: column;
+    border: 0.4rem solid #FF0000;
+}
+
+.app > * {
+    width: 100%;
+}
+
+.app__header {
+    color: var(--white);
+}
+
+.header__title {
+    font-size: 3rem;
+    font-weight: 500;
+}
+
+.header__subtitle {
+    font-weight: 300;
+}
