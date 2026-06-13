@@ -2,12 +2,15 @@
 import styles from "./App.module.css";
 
 /* DEPENDENCIES */
-import { type JSX } from "react";
+import { useState, type JSX } from "react";
 
 /* COMPONENTS */
-import { Searchbar } from "../features";
+import { Searchbar, History } from "../features";
 
 export const App = (): JSX.Element => {
+    // Estado para el historial de busquedas
+    const [history, setHistory] = useState<string[]>([]);
+
     return (
         <div className={ `center ${styles.app}` }>
             <header className={ styles.app__header }>
@@ -17,6 +20,9 @@ export const App = (): JSX.Element => {
 
             {/* Barra de busqueda */}
             <Searchbar />
+
+            {/* Historial */}
+            { (history.length > 0) && <History history={ history } /> }
         </div>
     );
 }
