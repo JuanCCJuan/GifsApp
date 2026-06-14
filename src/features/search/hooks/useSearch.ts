@@ -10,7 +10,8 @@ export const useSearch = (
     setIsError: Dispatch<SetStateAction<boolean>>, 
     setHistory: Dispatch<SetStateAction<string[]>>, 
     setIsLoading: Dispatch<SetStateAction<boolean>>, 
-    setGifs: Dispatch<SetStateAction<GifContent[] | null>>
+    setGifs: Dispatch<SetStateAction<GifContent[] | null>>, 
+    setQueryCache: Dispatch<SetStateAction<Record<string, GifContent[]>>>
 ) => {
     // Referencia al input
     const inputRef = useRef<HTMLInputElement | null>(null);
@@ -57,6 +58,7 @@ export const useSearch = (
 
             setGifs(gifs);
             setHistory(prev => [inputValue, ...prev].slice(0, 5));
+            setQueryCache(prev => ({ ...prev, [normalizedValue]: gifs }));
         } catch {
             setIsError(true);
         } finally {

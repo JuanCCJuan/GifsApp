@@ -6,7 +6,7 @@ import { StrictMode } from "react";
 import { type Root, createRoot } from "react-dom/client";
 
 /* COMPONENTS */
-import { App } from "./components/App";
+import { App } from "./components/App/App";
 
 // Creacion y renderizado de la raiz de la aplicacion
 

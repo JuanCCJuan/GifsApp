@@ -14,16 +14,17 @@ interface Props {
     setIsError: Dispatch<SetStateAction<boolean>>;
     setHistory: Dispatch<SetStateAction<string[]>>;
     setIsLoading: Dispatch<SetStateAction<boolean>>;
-    setGifs: Dispatch<SetStateAction<GifContent[] | null>>
+    setGifs: Dispatch<SetStateAction<GifContent[] | null>>;
+    setQueryCache: Dispatch<SetStateAction<Record<string, GifContent[]>>>;
 }
 
-export const Searchbar = ({ history, setHistory, setGifs, setIsError, setIsLoading }: Props): JSX.Element => {
+export const Searchbar = ({ history, setHistory, setGifs, setIsError, setIsLoading, setQueryCache }: Props): JSX.Element => {
     const { 
         inputRef, 
         handleSubmit, 
         handleInputFocus, 
         handleInputChange 
-    } = useSearch(history, setIsError, setHistory, setIsLoading, setGifs);
+    } = useSearch(history, setIsError, setHistory, setIsLoading, setGifs, setQueryCache);
 
     return (
         <form id="searchbar" className={ `center ${styles.searchbar}` } onSubmit={ handleSubmit }>
