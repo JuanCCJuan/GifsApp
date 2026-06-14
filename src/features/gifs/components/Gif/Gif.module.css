@@ -1,0 +1,37 @@
+/* ELEMENTS */
+
+.gif {
+    gap: 2rem;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.gif > * {
+    width: 100%;
+}
+
+.gif__image {
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+}
+
+.image__source {
+    object-fit: cover;
+    -o-object-fit: cover;
+    border-radius: 0.8rem;
+}
+
+.gif__info {
+    text-align: center;
+}
+
+.info__title {
+    font-size: 1.4rem;
+    color: var(--white);
+}
+
+.info__size {
+    font-size: 1.2rem;
+    color: var(--text);
+}

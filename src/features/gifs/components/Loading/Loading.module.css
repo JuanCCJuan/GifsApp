@@ -1,0 +1,43 @@
+/* ELEMENTS */
+
+.loading {
+    gap: 2rem;
+    max-width: 45rem;
+    flex-direction: column;
+}
+
+.loading__title {
+    font-weight: 500;
+    font-size: 2.2rem;
+    color: var(--white);
+}
+
+.loading__spinner {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    border: 0.5rem solid transparent;
+    border-bottom-color: var(--white);
+    animation: spin 1s linear infinite;
+    -webkit-animation: spin 1s linear infinite;
+}
+
+/* KEYFRAMES */
+
+@-webkit-keyframes spin {
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(360deg);
+    }
+}

@@ -2,19 +2,31 @@
 import styles from "./Searchbar.module.css";
 
 /* DEPENDENCIES */
-import { type JSX, useRef } from "react";
+import { useSearch } from "./hooks/useSearch";
+import type { GifContent } from "../../interfaces";
+import type { JSX, Dispatch, SetStateAction } from "react";
 
 /* ICONS */
 import searchIcon from "/assets/search.svg";
 
-export const Searchbar = (): JSX.Element => {
-    // Referencia al input
-    const inputRef = useRef<HTMLInputElement | null>(null);
+interface Props {
+    history: string[];
+    setIsError: Dispatch<SetStateAction<boolean>>;
+    setHistory: Dispatch<SetStateAction<string[]>>;
+    setIsLoading: Dispatch<SetStateAction<boolean>>;
+    setGifs: Dispatch<SetStateAction<GifContent[] | null>>
+}
 
-    const handleInputFocus = (): void => inputRef.current?.focus();
+export const Searchbar = ({ history, setHistory, setGifs, setIsError, setIsLoading }: Props): JSX.Element => {
+    const { 
+        inputRef, 
+        handleSubmit, 
+        handleInputFocus, 
+        handleInputChange 
+    } = useSearch(history, setIsError, setHistory, setIsLoading, setGifs);
 
     return (
-        <form id="searchbar" className={ `center ${styles.searchbar}` }>
+        <form id="searchbar" className={ `center ${styles.searchbar}` } onSubmit={ handleSubmit }>
             <div className={ `center ${styles.searchbar__field}` } onClick={ handleInputFocus }>
                 <input 
                     type="text" 
@@ -22,16 +34,19 @@ export const Searchbar = (): JSX.Element => {
                     id="field__input" 
                     autoComplete="off" 
                     placeholder="Buscar gif" 
+                    onInput={ handleInputChange } 
                     className={ styles.field__input } 
                 />
 
-                <img 
-                    alt="Search" 
-                    loading="lazy" 
-                    src={ searchIcon } 
-                    className={ styles.field__icon } 
-                    onClick={ e => e.stopPropagation() } 
-                />
+                <button className={ styles.field__icon } type="submit">
+                    <img 
+                        alt="Search" 
+                        loading="lazy" 
+                        src={ searchIcon } 
+                        className={ styles.icon__image } 
+                        onClick={ e => e.stopPropagation() } 
+                    />
+                </button>
             </div>
 
             <button className={ styles.searchbar__button } type="submit">Buscar</button>

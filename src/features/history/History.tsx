@@ -13,10 +13,14 @@ interface Props {
 
 export const History = ({ history }: Props): JSX.Element => {
     return (
-        <ul className={ `center ${styles.history}` }>
-            {
-                history.map(query => <PreviousQuery key={ query } query={ query } />)
-            }
-        </ul>
+        <div className={ `center ${styles.history}` }>
+            <h3 className={ styles.history__title }>Búsquedas previas</h3>
+
+            <ul className={ `center ${styles.history__list}` }>
+                {
+                    history.map(query => <PreviousQuery key={ query } query={ query } />)
+                }
+            </ul>
+        </div>
     );
 }

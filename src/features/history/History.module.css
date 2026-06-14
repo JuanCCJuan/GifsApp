@@ -2,6 +2,18 @@
 
 .history {
     gap: 1rem;
+    flex-direction: column;
+}
+
+.history__title {
+    font-weight: 500;
+    font-size: 2.2rem;
+    text-align: center;
+    color: var(--white);
+}
+
+.history__list {
+    gap: 1rem;
     flex-wrap: wrap;
     max-width: 45rem;
 }
